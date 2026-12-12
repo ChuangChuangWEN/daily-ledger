@@ -1,0 +1,428 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>統計分析｜日常帳本</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="statistics-page">
+
+    <!-- ==================== 側邊導覽列 ==================== -->
+
+    <aside>
+
+        <h2>◈ 日常帳本</h2>
+
+        <small>DAILY LEDGER</small>
+
+        <nav>
+
+            <a href="index.html#overview">
+                ⌂　首頁總覽
+            </a>
+
+            <a href="index.html#entry">
+                ＋　新增記帳
+            </a>
+
+            <a href="index.html#records">
+                ▤　交易紀錄
+            </a>
+
+            <a href="search.html">
+                ⌕　查詢紀錄
+            </a>
+
+            <a href="statistics.html"
+               class="active">
+                ◉　統計分析
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- ==================== 主要內容 ==================== -->
+
+    <main>
+
+        <header>
+
+            <p>FINANCIAL STATISTICS</p>
+
+            <h1>收支統計分析</h1>
+
+            <div class="muted">
+                掌握每一筆收支，了解自己的消費習慣。
+            </div>
+
+        </header>
+
+
+        <!-- ==================== 01. 統計條件 ==================== -->
+
+        <section class="panel statistics-filter">
+
+            <h2>統計條件</h2>
+
+            <form id="statisticsForm">
+
+                <div class="statistics-filter-grid">
+
+                    <label>
+
+                        統計方式
+
+                        <select id="periodType">
+
+                            <option value="month">
+                                指定月份
+                            </option>
+
+                            <option value="year">
+                                指定年份
+                            </option>
+
+                            <option value="custom">
+                                自訂日期區間
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- 月份選擇 -->
+
+                    <label id="monthWrap">
+
+                        統計月份
+
+                        <input type="month"
+                               id="statisticsMonth">
+
+                    </label>
+
+
+                    <!-- 年份選擇 -->
+
+                    <label id="yearWrap" hidden>
+
+                        統計年份
+
+                        <input type="number"
+                               id="statisticsYear"
+                               min="1900"
+                               max="9999"
+                               step="1">
+
+                    </label>
+
+
+                    <!-- 起始日期 -->
+
+                    <label id="startDateWrap" hidden>
+
+                        起始日期
+
+                        <input type="date"
+                               id="statisticsStartDate">
+
+                    </label>
+
+
+                    <!-- 結束日期 -->
+
+                    <label id="endDateWrap" hidden>
+
+                        結束日期
+
+                        <input type="date"
+                               id="statisticsEndDate">
+
+                    </label>
+
+                </div>
+
+
+                <button type="submit"
+                        id="statisticsSubmit">
+
+                    更新統計
+
+                </button>
+
+                <p id="statisticsMessage"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ==================== 02. 收支摘要 ==================== -->
+
+        <section class="summary statistics-summary">
+
+            <article>
+
+                總收入
+
+                <strong id="statIncome" class="green">
+                    NT$ 0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                總支出
+
+                <strong id="statExpense" class="red">
+                    NT$ 0
+                </strong>
+
+            </article>
+
+
+            <article class="balance">
+
+                總結餘
+
+                <strong id="statBalance">
+                    NT$ 0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                儲蓄率
+
+                <strong id="statSavingsRate">
+                    —
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                平均每日支出
+
+                <strong id="statAverageExpense">
+                    NT$ 0
+                </strong>
+
+            </article>
+
+
+            <article>
+
+                交易總筆數
+
+                <strong id="statCount">
+                    0 筆
+                </strong>
+
+                <small id="statCountDetail"
+                       class="muted">
+
+                    收入 0 筆／支出 0 筆
+
+                </small>
+
+            </article>
+
+        </section>
+
+
+        <!-- ==================== 03. 分類圓環圖 ==================== -->
+
+        <div class="statistics-grid">
+
+            <section class="panel">
+
+                <h2>收入分類占比</h2>
+
+                <div class="chart-container">
+
+                    <canvas id="incomeChart"></canvas>
+
+                    <p id="incomeChartEmpty"
+                       class="chart-empty"
+                       hidden>
+
+                        此期間沒有收入紀錄
+
+                    </p>
+
+                </div>
+
+            </section>
+
+
+            <section class="panel">
+
+                <h2>支出分類占比</h2>
+
+                <div class="chart-container">
+
+                    <canvas id="expenseChart"></canvas>
+
+                    <p id="expenseChartEmpty"
+                       class="chart-empty"
+                       hidden>
+
+                        此期間沒有支出紀錄
+
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <!-- ==================== 04. 每月收支比較 ==================== -->
+
+        <section class="panel statistics-section">
+
+            <h2>每月收支比較</h2>
+
+            <p class="muted">
+                比較各月份的收入與支出金額
+            </p>
+
+            <div class="chart-container chart-wide">
+
+                <canvas id="monthlyChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== 05. 結餘趨勢 ==================== -->
+
+        <section class="panel statistics-section">
+
+            <h2>每月結餘趨勢</h2>
+
+            <p class="muted">
+                觀察各月份的收支結餘變化
+            </p>
+
+            <div class="chart-container chart-wide">
+
+                <canvas id="balanceChart"></canvas>
+
+            </div>
+
+        </section>
+
+
+        <!-- ==================== 06. 分類排行 ==================== -->
+
+        <div class="statistics-grid">
+
+            <section class="panel">
+
+                <h2>收入分類排行</h2>
+
+                <div class="statistics-table-wrap">
+
+                    <table class="statistics-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>排名</th>
+                                <th>分類</th>
+                                <th>金額</th>
+                                <th>占比</th>
+                                <th>筆數</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="incomeRanking"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <section class="panel">
+
+                <h2>支出分類排行</h2>
+
+                <div class="statistics-table-wrap">
+
+                    <table class="statistics-table">
+
+                        <thead>
+
+                            <tr>
+                                <th>排名</th>
+                                <th>分類</th>
+                                <th>金額</th>
+                                <th>占比</th>
+                                <th>筆數</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="expenseRanking"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer>
+
+            日常帳本
+
+        </footer>
+
+    </main>
+
+
+    <!-- ==================== JavaScript ==================== -->
+
+    <!-- Chart.js 圖表套件 -->
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+
+    <!-- API 功能 -->
+
+    <script src="api.js"></script>
+
+    <!-- 統計分析功能 -->
+
+    <script src="statistics.js"></script>
+
+</body>
+
+</html>

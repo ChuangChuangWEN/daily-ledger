@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>查詢紀錄｜日常帳本</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==================== 側邊導覽列 ==================== -->
+
+    <aside>
+        <h2>◈ 日常帳本</h2>
+        <small>DAILY LEDGER</small>
+
+        <nav>
+
+            <a href="index.html#overview">
+                ⌂　首頁總覽
+            </a>
+
+            <a href="index.html#entry">
+                ＋　新增記帳
+            </a>
+
+            <a href="index.html#records">
+                ▤　交易紀錄
+            </a>
+
+            <a href="search.html" class="active">
+                ⌕　查詢紀錄
+            </a>
+
+            <a href="statistics.html">
+                ◉　統計分析
+            </a>
+
+        </nav>
+    </aside>
+
+
+    <!-- ==================== 主要內容 ==================== -->
+
+    <main class="search-page">
+
+        <header>
+            <p>MY PERSONAL FINANCE</p>
+            <h1>查詢記帳紀錄</h1>
+            <span class="muted">
+                依照指定條件查詢歷史收支資料
+            </span>
+        </header>
+
+
+        <!-- ==================== 查詢條件 ==================== -->
+
+        <section class="panel search-panel">
+
+            <h2>查詢條件</h2>
+
+            <p class="muted">
+                未填寫的欄位將不限制查詢範圍
+            </p>
+
+            <form id="searchForm">
+
+                <div class="search-grid">
+
+                    <!-- 收支類型 -->
+
+                    <label>
+                        收支類型
+
+                        <select id="searchType">
+                            <option value="">全部類型</option>
+                            <option value="收入">收入</option>
+                            <option value="支出">支出</option>
+                        </select>
+                    </label>
+
+
+                    <!-- 分類 -->
+
+                    <label>
+                        分類
+
+                        <select id="searchCategory">
+                            <option value="">全部分類</option>
+                        </select>
+                    </label>
+
+
+                    <!-- 起始日期 -->
+
+                    <label>
+                        起始日期
+
+                        <input
+                            type="date"
+                            id="startDate"
+                        >
+                    </label>
+
+
+                    <!-- 結束日期 -->
+
+                    <label>
+                        結束日期
+
+                        <input
+                            type="date"
+                            id="endDate"
+                        >
+                    </label>
+
+
+                    <!-- 最低金額 -->
+
+                    <label>
+                        最低金額（NT$）
+
+                        <input
+                            type="text"
+                            id="minAmount"
+                            inputmode="numeric"
+                            pattern="[0-9]+"
+                            maxlength="9"
+                            placeholder="不限"
+                        >
+                    </label>
+
+
+                    <!-- 最高金額 -->
+
+                    <label>
+                        最高金額（NT$）
+
+                        <input
+                            type="text"
+                            id="maxAmount"
+                            inputmode="numeric"
+                            pattern="[0-9]+"
+                            maxlength="9"
+                            placeholder="不限"
+                        >
+                    </label>
+
+
+                    <!-- 關鍵字 -->
+
+                    <label class="search-full">
+                        關鍵字
+
+                        <input
+                            type="search"
+                            id="keyword"
+                            maxlength="100"
+                            placeholder="輸入分類或備註內容"
+                        >
+                    </label>
+
+
+                    <!-- 排序方式 -->
+
+                    <label class="search-full">
+                        排序方式
+
+                        <select id="searchSort">
+
+                            <option value="newest">
+                                日期由新到舊
+                            </option>
+
+                            <option value="oldest">
+                                日期由舊到新
+                            </option>
+
+                            <option value="amount_desc">
+                                金額由高到低
+                            </option>
+
+                            <option value="amount_asc">
+                                金額由低到高
+                            </option>
+
+                        </select>
+                    </label>
+
+                </div>
+
+
+                <!-- 操作按鈕 -->
+
+                <div class="search-actions">
+
+                    <button
+                        type="submit"
+                        id="searchButton"
+                    >
+                        查詢紀錄
+                    </button>
+
+                    <button
+                        type="button"
+                        id="clearButton"
+                        class="secondary-button"
+                    >
+                        清除條件
+                    </button>
+
+                </div>
+
+                <p id="searchMessage" role="status"></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- ==================== 查詢收支摘要 ==================== -->
+
+        <section class="summary">
+
+            <article>
+                查詢收入
+
+                <strong
+                    id="searchIncome"
+                    class="green"
+                >
+                    NT$ 0
+                </strong>
+            </article>
+
+
+            <article>
+                查詢支出
+
+                <strong
+                    id="searchExpense"
+                    class="red"
+                >
+                    NT$ 0
+                </strong>
+            </article>
+
+
+            <article class="balance">
+                查詢結餘
+
+                <strong id="searchBalance">
+                    NT$ 0
+                </strong>
+            </article>
+
+        </section>
+
+
+        <!-- ==================== 查詢結果 ==================== -->
+
+        <section class="panel search-results">
+
+            <div class="search-result-header">
+
+                <h2>查詢結果</h2>
+
+                <span
+                    id="resultCount"
+                    class="muted"
+                >
+                    共 0 筆紀錄
+                </span>
+
+            </div>
+
+
+            <div class="table-wrapper">
+
+                <table class="search-table">
+
+                    <thead>
+
+                        <tr>
+                            <th>日期</th>
+                            <th>收支類型</th>
+                            <th>分類</th>
+                            <th>備註</th>
+                            <th class="amount-cell">金額</th>
+                        </tr>
+
+                    </thead>
+
+                    <!-- JavaScript 動態產生查詢結果 -->
+
+                    <tbody id="searchResultBody"></tbody>
+
+                </table>
+
+            </div>
+
+            <p
+                id="emptyResult"
+                class="empty-result"
+                hidden
+            >
+                查無符合條件的記帳紀錄
+            </p>
+
+        </section>
+
+
+        <footer>
+            日常帳本
+        </footer>
+
+    </main>
+
+
+    <!-- ==================== JavaScript ==================== -->
+
+    <script src="api.js"></script>
+    <script src="search.js"></script>
+
+</body>
+
+</html>

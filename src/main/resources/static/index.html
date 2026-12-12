@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>日常帳本</title>
+
+    <!-- 引入 CSS 樣式檔案 -->
+    <link rel="stylesheet" href="style.css">
+
+    
+</head>
+
+<body>
+
+    <!-- ==================== 側邊導覽列 ==================== -->
+    <aside>
+        <h2>◈ 日常帳本</h2>
+        <small>DAILY LEDGER</small>
+
+        <nav>
+            <a href="#overview">⌂　首頁總覽</a>
+            <a href="#entry">＋　新增記帳</a>
+            <a href="#records">▤　交易紀錄</a>
+            <a href="search.html">⌕　查詢紀錄</a> <!-- FR-003 獨立查詢頁面 -->
+            <a href="statistics.html">◉　統計分析</a>
+            <a href="budget.html">▣　預算管理</a>
+        </nav>
+    </aside>
+
+
+    <!-- ==================== 主要內容區域 ==================== -->
+    <main>
+
+        <!-- 01. 首頁總覽 -->
+        <header id="overview">
+            <p>MY PERSONAL FINANCE</p>
+            <h1>讓每一筆日常，都有跡可循。</h1>
+
+            <!-- 統計月份選擇 -->
+            <label>
+                統計月份
+                <input type="month" id="month">
+            </label>
+        </header>
+
+
+        <!-- 02. 本月收支摘要 -->
+        <section class="summary">
+
+            <!-- 本月收入 -->
+            <article>
+                本月收入
+                <strong id="income" class="green">NT$ 0</strong>
+            </article>
+
+            <!-- 本月支出 -->
+            <article>
+                本月支出
+                <strong id="expense" class="red">NT$ 0</strong>
+            </article>
+
+            <!-- 本月結餘 -->
+            <article class="balance">
+                本月結餘
+                <strong id="balance">NT$ 0</strong>
+            </article>
+
+        </section>
+
+
+        <!-- 03. 主要功能版面 -->
+        <div class="layout">
+
+            <!-- ==================== 新增記帳 ==================== -->
+            <section class="panel" id="entry">
+
+                <h2>新增記帳</h2>
+                <p class="muted">記錄今天的每一筆收支</p>
+
+                <form id="form">
+
+                    <!-- 收支類型 -->
+                    <label>
+                        收支類型
+                        <select id="type">
+                            <option>支出</option>
+                            <option>收入</option>
+                        </select>
+                    </label>
+
+                    <!-- 金額輸入 -->
+                    <label>
+                        金額（NT$）
+                        <input
+                            id="amount"
+                            type="text"
+                            inputmode="numeric"
+                            pattern="[0-9]+"
+                            maxlength="9"
+                            placeholder="0"
+                            required
+                        >
+                    </label>
+
+                    <!-- 日期選擇 -->
+                    <label>
+                        日期
+                        <input
+                            id="date"
+                            type="date"
+                            required
+                        >
+                    </label>
+
+                    <!-- 收支分類 -->
+                    <label>
+                        分類
+                        <select id="category" required></select>
+                    </label>
+
+                    <!-- 自訂分類：選擇其他時顯示 -->
+                    <label id="otherWrap" hidden>
+                        自訂分類（最多 10 字）
+                        <input
+                            id="other"
+                            maxlength="10"
+                        >
+                    </label>
+
+                    <!-- 備註欄位 -->
+                    <label>
+                        備註
+                        <textarea
+                            id="note"
+                            maxlength="100"
+                            placeholder="例如：午餐"
+                        ></textarea>
+                    </label>
+
+                    <!-- 儲存按鈕 -->
+                    <button id="save">
+                        儲存紀錄
+                    </button>
+
+                    <!-- 取消修改按鈕 -->
+                    <button
+                        type="button"
+                        id="cancel"
+                        hidden
+                    >
+                        取消修改
+                    </button>
+
+                    <!-- 操作結果提示訊息 -->
+                    <p id="message" role="status"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- ==================== 右側功能區域 ==================== -->
+            <div class="right">
+
+                <!-- 04. 支出分類統計 -->
+                <section class="panel" id="stats">
+
+                    <h2>支出分類</h2>
+
+                    <!-- 由 JavaScript 動態產生統計圖表 -->
+                    <div id="bars"></div>
+
+                </section>
+
+
+                <!-- 05. 交易紀錄 -->
+                <section class="panel" id="records">
+
+                    <h2>交易紀錄</h2>
+                    <p class="muted">顯示所選月份的紀錄</p>
+
+                    <!-- 由 JavaScript 動態產生交易紀錄 -->
+                    <div id="list"></div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==================== 頁尾 ==================== -->
+        <footer>
+            日常帳本 
+        </footer>
+
+    </main>
+
+    <!-- 引入 JavaScript 功能檔案 -->
+    <script src="api.js"></script> 
+    <script src="script.js"></script>
+</body>
+
+</html>

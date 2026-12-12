@@ -1,0 +1,1246 @@
+/* ==================================================
+   01. 全域色彩變數
+   ================================================== */
+
+:root {
+    --blue: #526d82;
+    --light: #edf1f5;
+    --ink: #304556;
+    --green: #527b68;
+    --red: #a65e68;
+}
+
+
+/* ==================================================
+   02. 全域基本設定
+   ================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--light);
+    color: var(--ink);
+    font-family: system-ui, "Microsoft JhengHei", sans-serif;
+
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+
+/* ==================================================
+   03. 側邊導覽列
+   ================================================== */
+
+aside {
+    background: var(--blue);
+    color: white;
+    padding: 32px 22px;
+}
+
+aside h2 {
+    margin: 0 0 6px;
+}
+
+aside small {
+    letter-spacing: 3px;
+    color: #d8e3eb;
+}
+
+/* 導覽選單 */
+
+nav {
+    display: grid;
+    gap: 12px;
+    margin-top: 45px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 10px;
+}
+
+/* 滑鼠移入及取得焦點時的效果 */
+
+nav a:hover,
+nav a:focus {
+    background: #ffffff25;
+}
+
+
+/* ==================================================
+   04. 主要內容區域
+   ================================================== */
+
+main {
+    padding: 36px;
+    max-width: 1400px;
+    width: 100%;
+    margin: auto;
+}
+
+
+/* ==================================================
+   05. 首頁標題與月份選擇
+   ================================================== */
+
+header {
+    margin-bottom: 24px;
+}
+
+header p {
+    letter-spacing: 3px;
+    font-size: 12px;
+    color: var(--blue);
+}
+
+h1 {
+    font-size: clamp(22px, 3vw, 32px);
+    margin: 8px 0 20px;
+}
+
+h2 {
+    font-size: 20px;
+    margin: 0 0 12px;
+}
+
+
+/* ==================================================
+   06. 本月收支摘要卡片
+   ================================================== */
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+/* 摘要卡片及功能面板的共用樣式 */
+
+.summary article,
+.panel {
+    background: #faf9f6;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 5px 20px #526d8210;
+}
+
+/* 收支金額文字 */
+
+.summary strong {
+    display: block;
+    font-size: clamp(19px, 2.5vw, 30px);
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* 收入文字顏色 */
+
+.green {
+    color: var(--green);
+}
+
+/* 支出文字顏色 */
+
+.red {
+    color: var(--red);
+}
+
+/* 本月結餘卡片 */
+
+.summary .balance {
+    background: var(--blue);
+    color: white;
+}
+
+
+/* ==================================================
+   07. 主要功能版面配置
+   ================================================== */
+
+.layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 24px;
+    align-items: start;
+}
+
+/* 右側統計分析與交易紀錄區域 */
+
+.right {
+    display: grid;
+    gap: 24px;
+}
+
+/* 次要說明文字及頁尾文字 */
+
+.muted,
+footer {
+    color: #647888;
+    font-size: 14px;
+}
+
+
+/* ==================================================
+   08. 新增記帳表單
+   ================================================== */
+
+form {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+}
+
+/* 表單欄位標籤 */
+
+label {
+    display: grid;
+    gap: 7px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* 輸入框、下拉選單、文字區域及按鈕共用樣式 */
+
+input,
+select,
+textarea,
+button {
+    font: inherit;
+    border-radius: 9px;
+    padding: 12px;
+    border: 1px solid #ccd6df;
+    width: 100%;
+    min-width: 0;
+    background: white;
+    color: var(--ink);
+}
+
+/* 統計月份選擇欄位 */
+
+header input {
+    max-width: 200px;
+}
+
+/* 備註輸入欄位 */
+
+textarea {
+    resize: vertical;
+    min-height: 70px;
+}
+
+
+/* ==================================================
+   09. 按鈕與互動效果
+   ================================================== */
+
+button {
+    background: var(--blue);
+    color: white;
+    border: 0;
+    cursor: pointer;
+}
+
+/* 滑鼠移入按鈕時變更背景色 */
+
+button:hover {
+    background: #405b70;
+}
+
+/* 鍵盤操作時的焦點提示 */
+
+:focus-visible {
+    outline: 3px solid #91a8ba;
+    outline-offset: 2px;
+}
+
+/* 隱藏具有 hidden 屬性的元素 */
+
+[hidden] {
+    display: none !important;
+}
+
+
+/* ==================================================
+   10. 交易紀錄
+   ================================================== */
+
+/* 單筆交易紀錄 */
+
+.record {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+    padding: 14px 0;
+    border-bottom: 1px solid #dce3e8;
+    overflow-wrap: anywhere;
+}
+
+/* 交易紀錄的次要資訊 */
+
+.record small {
+    display: block;
+    color: #647888;
+}
+
+/* 編輯及刪除按鈕區域 */
+
+.actions {
+    display: flex;
+    gap: 8px;
+    grid-column: 1 / -1;
+}
+
+/* 交易紀錄操作按鈕 */
+
+.actions button {
+    width: auto;
+    padding: 6px 12px;
+    font-size: 13px;
+    background: #e2e9ef;
+    color: var(--ink);
+}
+
+
+/* ==================================================
+   11. 支出分類統計圖表
+   ================================================== */
+
+/* 統計長條圖背景 */
+
+.bar {
+    height: 10px;
+    background: #e2e9ef;
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 8px 0 18px;
+}
+
+/* 統計長條圖填滿區域 */
+
+.bar span {
+    display: block;
+    height: 100%;
+    background: #91a8ba;
+}
+
+
+/* ==================================================
+   12. 頁尾與操作提示訊息
+   ================================================== */
+
+footer {
+    margin-top: 30px;
+    text-align: center;
+}
+
+/* 表單操作結果提示 */
+
+#message {
+    margin: 0;
+    color: var(--green);
+}
+
+
+/* ==================================================
+   13. 響應式網頁設計（RWD）
+   ================================================== */
+
+/* 平板及較小的電腦螢幕：1000px 以下 */
+
+@media (max-width: 1000px) {
+
+    body {
+        grid-template-columns: 1fr;
+    }
+
+    aside {
+        padding: 18px 24px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        gap: 4px;
+    }
+
+    main {
+        padding: 24px;
+    }
+
+}
+
+
+/* 手機螢幕：700px 以下 */
+
+@media (max-width: 700px) {
+
+    .layout,
+    .summary {
+        grid-template-columns: 1fr;
+    }
+
+    main {
+        padding: 16px;
+    }
+
+    .panel,
+    .summary article {
+        padding: 20px;
+    }
+
+    nav a {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+}
+
+
+/* ==================================================
+   14. 獨立查詢頁面（FR-003）
+   ================================================== */
+
+/* 目前所在的導覽頁面 */
+
+nav a.active {
+    background: #ffffff25;
+    font-weight: 600;
+}
+
+/* 查詢頁面主要內容 */
+
+.search-page {
+    align-self: start;
+    margin: 0 auto;
+}
+
+/* 查詢條件區域 */
+
+.search-panel {
+    margin-bottom: 24px;
+}
+
+/* 查詢欄位排列 */
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* 橫跨兩欄的輸入欄位 */
+
+.search-full {
+    grid-column: 1 / -1;
+}
+
+/* 查詢及清除按鈕 */
+
+.search-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+/* 清除查詢條件按鈕 */
+
+.secondary-button {
+    background: #e2e9ef;
+    color: var(--ink);
+}
+
+.secondary-button:hover {
+    background: #d2dfe8;
+}
+
+/* 查詢結果區域 */
+
+.search-results {
+    margin-top: 24px;
+}
+
+/* 查詢結果標題與筆數 */
+
+.search-result-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.search-result-header h2 {
+    margin: 0;
+}
+
+/* 查詢結果表格容器 */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+/* 查詢結果表格 */
+
+.search-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 600px;
+    font-size: 14px;
+}
+
+/* 表格欄位標題 */
+
+.search-table th {
+    background: #e2e9ef;
+    color: var(--ink);
+    padding: 14px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* 表格資料 */
+
+.search-table td {
+    padding: 14px;
+    border-bottom: 1px solid #dce3e8;
+    overflow-wrap: anywhere;
+}
+
+/* 滑鼠移入資料列 */
+
+.search-table tbody tr:hover {
+    background: #edf1f5;
+}
+
+/* 金額欄位 */
+
+.search-table .amount-cell {
+    text-align: right;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* 查無資料提示 */
+
+.empty-result {
+    text-align: center;
+    color: #647888;
+    padding: 40px 16px;
+}
+
+/* 查詢操作訊息 */
+
+#searchMessage {
+    margin: 0;
+    font-size: 14px;
+    color: var(--green);
+}
+
+#searchMessage.error {
+    color: var(--red);
+}
+
+/* 查詢期間停用按鈕 */
+
+.search-page button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ==================================================
+   15. 查詢頁面響應式設計（RWD）
+   ================================================== */
+
+@media (max-width: 700px) {
+
+    .search-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .search-full {
+        grid-column: auto;
+    }
+
+    .search-actions {
+        grid-template-columns: 1fr;
+    }
+
+    .search-table {
+        font-size: 13px;
+    }
+
+    .search-table th,
+    .search-table td {
+        padding: 10px;
+    }
+
+}
+
+
+
+/* ==================================================
+   14. 側邊導覽列選取效果
+   ================================================== */
+
+nav a.active {
+
+    background: #ffffff25;
+
+    font-weight: 600;
+
+}
+
+
+/* ==================================================
+   15. 統計分析頁面
+   ================================================== */
+
+.statistics-page main {
+
+    margin: 0 auto;
+
+}
+
+
+/* 統計條件面板 */
+
+.statistics-filter {
+
+    margin-bottom: 24px;
+
+}
+
+
+/* 統計條件欄位排列 */
+
+.statistics-filter-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 20px;
+
+}
+
+
+/* 更新統計按鈕 */
+
+#statisticsSubmit {
+
+    max-width: 240px;
+
+}
+
+
+/* 按鈕停用狀態 */
+
+#statisticsSubmit:disabled {
+
+    opacity: 0.6;
+
+    cursor: wait;
+
+}
+
+
+/* 統計操作提示 */
+
+#statisticsMessage {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* ==================================================
+   16. 統計摘要卡片
+   ================================================== */
+
+.statistics-summary {
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+}
+
+.statistics-summary small {
+
+    display: block;
+
+    margin-top: 8px;
+
+}
+
+
+/* ==================================================
+   17. 統計圖表版面
+   ================================================== */
+
+.statistics-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 24px;
+
+    margin-bottom: 24px;
+
+}
+
+
+.statistics-grid > .panel {
+
+    min-width: 0;
+
+}
+
+
+.statistics-section {
+
+    margin-bottom: 24px;
+
+}
+
+
+/* 圖表容器 */
+
+.chart-container {
+
+    position: relative;
+
+    width: 100%;
+
+    height: 320px;
+
+    margin-top: 20px;
+
+}
+
+
+/* 長條圖與折線圖 */
+
+.chart-wide {
+
+    height: 350px;
+
+}
+
+
+/* 沒有資料時的提示 */
+
+.chart-empty {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: grid;
+
+    place-items: center;
+
+    color: #647888;
+
+    font-size: 15px;
+
+}
+
+
+/* ==================================================
+   18. 分類排行表格
+   ================================================== */
+
+.statistics-table-wrap {
+
+    width: 100%;
+
+    overflow-x: auto;
+
+}
+
+
+.statistics-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 14px;
+
+}
+
+
+.statistics-table th,
+
+.statistics-table td {
+
+    padding: 14px 10px;
+
+    text-align: left;
+
+    border-bottom: 1px solid #dce3e8;
+
+    white-space: nowrap;
+
+}
+
+
+.statistics-table th {
+
+    background: #edf1f5;
+
+    color: var(--blue);
+
+    font-weight: 600;
+
+}
+
+
+.statistics-table td:nth-child(3),
+
+.statistics-table td:nth-child(4),
+
+.statistics-table td:nth-child(5) {
+
+    text-align: right;
+
+}
+
+
+.statistics-table th:nth-child(3),
+
+.statistics-table th:nth-child(4),
+
+.statistics-table th:nth-child(5) {
+
+    text-align: right;
+
+}
+
+
+.statistics-table tbody tr:hover {
+
+    background: #edf1f5;
+
+}
+
+
+.statistics-table .empty-ranking {
+
+    text-align: center;
+
+    color: #647888;
+
+    padding: 30px 10px;
+
+}
+
+
+/* ==================================================
+   19. 統計頁面響應式設計
+   ================================================== */
+
+@media (max-width: 1000px) {
+
+    .statistics-summary {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .statistics-grid,
+
+    .statistics-filter-grid,
+
+    .statistics-summary {
+
+        grid-template-columns: 1fr;
+
+    }
+
+
+    .chart-container {
+
+        height: 280px;
+
+    }
+
+
+    .chart-wide {
+
+        height: 300px;
+
+    }
+
+
+    #statisticsSubmit {
+
+        max-width: none;
+
+    }
+
+
+    .statistics-table {
+
+        font-size: 12px;
+
+    }
+
+
+    .statistics-table th,
+
+    .statistics-table td {
+
+        padding: 10px 8px;
+
+    }
+
+}
+
+
+
+/* ==================================================
+   預算管理頁面
+   ================================================== */
+
+
+/* 目前所在的導覽頁面 */
+
+nav a.active {
+
+    background: #ffffff25;
+
+    font-weight: 600;
+
+}
+
+
+/* 預算月份選擇 */
+
+.budget-month-panel {
+
+    margin-bottom: 24px;
+
+}
+
+.budget-month-panel input {
+
+    max-width: 220px;
+
+}
+
+
+/* 預算摘要 */
+
+.budget-summary {
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+}
+
+
+/* 預算主要版面 */
+
+.budget-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.5fr);
+
+    gap: 24px;
+
+    align-items: start;
+
+}
+
+
+/* 預算狀態說明 */
+
+.budget-legend {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 14px;
+
+    font-size: 12px;
+
+    margin: 20px 0;
+
+}
+
+
+/* 單筆預算紀錄 */
+
+.budget-item {
+
+    padding: 20px 0;
+
+    border-bottom: 1px solid #dce3e8;
+
+}
+
+.budget-item:last-child {
+
+    border-bottom: 0;
+
+}
+
+
+/* 預算標題 */
+
+.budget-item-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 12px;
+
+    margin-bottom: 12px;
+
+}
+
+.budget-item-header h3 {
+
+    margin: 0;
+
+    font-size: 17px;
+
+    overflow-wrap: anywhere;
+
+}
+
+
+/* 預算金額 */
+
+.budget-amount-row {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    font-size: 14px;
+
+    margin-bottom: 10px;
+
+}
+
+
+/* 預算進度條 */
+
+.budget-progress {
+
+    height: 12px;
+
+    background: #e2e9ef;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+.budget-progress-fill {
+
+    height: 100%;
+
+    border-radius: 10px;
+
+    background: #91a8ba;
+
+    transition: width 0.3s ease;
+
+}
+
+
+/* 預算狀態顏色 */
+
+.budget-normal {
+
+    color: var(--green);
+
+}
+
+.budget-warning {
+
+    color: #a17b39;
+
+}
+
+.budget-danger {
+
+    color: var(--red);
+
+}
+
+
+/* 進度條狀態顏色 */
+
+.budget-progress-fill.normal {
+
+    background: #91a8ba;
+
+}
+
+.budget-progress-fill.warning {
+
+    background: #c7a66a;
+
+}
+
+.budget-progress-fill.danger {
+
+    background: var(--red);
+
+}
+
+
+/* 剩餘預算與使用率 */
+
+.budget-detail-row {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: space-between;
+
+    gap: 8px;
+
+    margin-top: 10px;
+
+    font-size: 13px;
+
+}
+
+
+/* 預算操作按鈕 */
+
+.budget-item .actions {
+
+    margin-top: 14px;
+
+}
+
+
+/* 預算提示訊息 */
+
+#budgetMessage {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    color: var(--green);
+
+}
+
+#budgetMessage.error {
+
+    color: var(--red);
+
+}
+
+
+/* 尚未設定預算 */
+
+.budget-empty {
+
+    text-align: center;
+
+    padding: 36px 12px;
+
+    color: #647888;
+
+}
+
+
+/* 預算表單停用狀態 */
+
+#budgetForm button:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+
+}
+
+
+/* ==================================================
+   預算管理響應式設計
+   ================================================== */
+
+@media (max-width: 1100px) {
+
+    .budget-summary {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+@media (max-width: 700px) {
+
+    .budget-layout,
+    .budget-summary {
+
+        grid-template-columns: 1fr;
+
+    }
+
+    .budget-item-header {
+
+        flex-wrap: wrap;
+
+    }
+
+    .budget-legend {
+
+        gap: 8px;
+
+    }
+
+}

@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>預算管理｜日常帳本</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- 側邊導覽列 -->
+
+    <aside>
+
+        <h2>◈ 日常帳本</h2>
+
+        <small>DAILY LEDGER</small>
+
+        <nav>
+
+            <a href="index.html#overview">
+                ⌂　首頁總覽
+            </a>
+
+            <a href="index.html#entry">
+                ＋　新增記帳
+            </a>
+
+            <a href="index.html#records">
+                ▤　交易紀錄
+            </a>
+
+            <a href="search.html">
+                ⌕　查詢紀錄
+            </a>
+
+            <a href="statistics.html">
+                ◉　統計分析
+            </a>
+
+            <a href="budget.html" class="active"
+               aria-current="page">
+                ▣　預算管理
+            </a>
+
+        </nav>
+
+    </aside>
+
+
+    <!-- 主要內容區域 -->
+
+    <main>
+
+        <header>
+
+            <p>BUDGET MANAGEMENT</p>
+
+            <h1>每月預算管理</h1>
+
+            <div class="muted">
+                提前規劃支出，掌握每一筆消費。
+            </div>
+
+        </header>
+
+
+        <!-- 預算月份 -->
+
+        <section class="panel budget-month-panel">
+
+            <label>
+
+                預算月份
+
+                <input type="month"
+                       id="budgetMonth"
+                       required>
+
+            </label>
+
+        </section>
+
+
+        <!-- 預算摘要 -->
+
+        <section class="summary budget-summary">
+
+            <article>
+
+                本月總預算
+
+                <strong id="totalBudget">
+                    尚未設定
+                </strong>
+
+            </article>
+
+            <article>
+
+                本月實際支出
+
+                <strong id="budgetExpense"
+                        class="red">
+                    NT$ 0
+                </strong>
+
+            </article>
+
+            <article>
+
+                剩餘預算
+
+                <strong id="remainingBudget"
+                        class="green">
+                    —
+                </strong>
+
+            </article>
+
+            <article class="balance">
+
+                預算使用率
+
+                <strong id="budgetUsage">
+                    —
+                </strong>
+
+            </article>
+
+        </section>
+
+
+        <!-- 預算管理主要區域 -->
+
+        <div class="budget-layout">
+
+
+            <!-- 新增及修改預算 -->
+
+            <section class="panel">
+
+                <h2 id="budgetFormTitle">
+                    新增預算
+                </h2>
+
+                <p class="muted">
+                    設定每月總預算或個別分類預算
+                </p>
+
+                <form id="budgetForm">
+
+                    <label>
+
+                        預算分類
+
+                        <select id="budgetCategory"
+                                required>
+
+                            <option value="總預算">
+                                每月總預算
+                            </option>
+
+                            <option value="餐飲">
+                                餐飲
+                            </option>
+
+                            <option value="交通">
+                                交通
+                            </option>
+
+                            <option value="購物">
+                                購物
+                            </option>
+
+                            <option value="娛樂">
+                                娛樂
+                            </option>
+
+                            <option value="生活">
+                                生活
+                            </option>
+
+                            <option value="醫療">
+                                醫療
+                            </option>
+
+                            <option value="其他">
+                                其他
+                            </option>
+
+                        </select>
+
+                    </label>
+
+
+                    <!-- 自訂分類 -->
+
+                    <label id="budgetOtherWrap" hidden>
+
+                        自訂分類（最多10字）
+
+                        <input id="budgetOther"
+                               maxlength="10">
+
+                    </label>
+
+
+                    <!-- 預算金額 -->
+
+                    <label>
+
+                        預算金額（NT$）
+
+                        <input id="budgetAmount"
+                               type="text"
+                               inputmode="numeric"
+                               pattern="[0-9]+"
+                               maxlength="9"
+                               placeholder="例如：5000"
+                               required>
+
+                    </label>
+
+
+                    <button id="budgetSave"
+                            type="submit">
+
+                        儲存預算
+
+                    </button>
+
+
+                    <button id="budgetCancel"
+                            type="button"
+                            hidden>
+
+                        取消修改
+
+                    </button>
+
+
+                    <p id="budgetMessage"
+                       role="status"></p>
+
+                </form>
+
+            </section>
+
+
+            <!-- 預算使用情況 -->
+
+            <section class="panel">
+
+                <h2>預算使用情況</h2>
+
+                <p class="muted">
+                    依據實際支出計算預算使用率
+                </p>
+
+                <div class="budget-legend">
+
+                    <span class="budget-normal">
+                        ● 正常
+                    </span>
+
+                    <span class="budget-warning">
+                        ● 接近上限
+                    </span>
+
+                    <span class="budget-danger">
+                        ● 預算用完或超支
+                    </span>
+
+                </div>
+
+
+                <div id="budgetList">
+
+                    <p class="muted">
+                        正在讀取預算資料……
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+
+        <footer>
+
+            日常帳本
+
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript -->
+
+    <script src="api.js"></script>
+
+    <script src="budget.js"></script>
+
+</body>
+
+</html>

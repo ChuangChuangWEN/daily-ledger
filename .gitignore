@@ -1,0 +1,155 @@
+HELP.md
+target/
+.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### STS ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### IntelliJ IDEA ###
+.idea
+*.iws
+*.iml
+*.ipr
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+
+# Maven 編譯產生的檔案
+target/
+*.class
+
+# 保留 Maven Wrapper
+!.mvn/wrapper/maven-wrapper.jar
+
+# IDE 設定
+.vscode/
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.factorypath
+
+# 環境變數與私人設定
+.env
+.env.*
+!.env.example
+
+application-local.properties
+application-secret.properties
+application-local.yml
+application-secret.yml
+
+# 私人金鑰
+*.pem
+*.key
+*.p12
+*.jks
+
+# 系統紀錄
+*.log
+logs/
+
+# 資料庫備份及私人資料
+backups/
+*.dump
+*.bak
+
+# 作業系統檔案
+.DS_Store
+Thumbs.db
+
+# 專案備份
+ledger_v1.0_backup/
+
+
+# ==========================================
+# 01. Maven 建置產生的檔案
+# ==========================================
+
+target/
+*.class
+*.jar
+*.war
+
+# 保留 Maven Wrapper
+!.mvn/wrapper/maven-wrapper.jar
+
+
+# ==========================================
+# 02. IDE 開發工具設定
+# ==========================================
+
+.vscode/
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+.factorypath
+.springBeans
+.sts4-cache/
+
+
+# ==========================================
+# 03. 系統暫存檔案
+# ==========================================
+
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.tmp
+*.swp
+
+
+# ==========================================
+# 04. 日誌紀錄
+# ==========================================
+
+logs/
+*.log
+
+
+# ==========================================
+# 05. 環境變數與敏感資訊
+# ==========================================
+
+.env
+.env.*
+!.env.example
+
+application-local.properties
+application-secret.properties
+secrets.properties
+
+*.pem
+*.key
+
+
+# ==========================================
+# 06. 資料庫備份
+# ==========================================
+
+backups/
+*.dump
+*.bak
+*.sql.gz
